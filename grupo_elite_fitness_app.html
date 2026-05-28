@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Grupo Elite Fitness</title>
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0C96A;
+    --gold-dark: #8B6914;
+    --black: #0A0A0A;
+    --dark: #141414;
+    --darker: #1A1A1A;
+    --card: #202020;
+    --card2: #2A2A2A;
+    --border: #333;
+    --text: #F0F0F0;
+    --muted: #888;
+    --danger: #E24B4A;
+    --success: #1D9E75;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--black); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; font-size: 15px; min-height: 100vh; overflow-x: hidden; }
+  input, select, textarea { background: var(--card2); border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 10px 14px; font-size: 14px; width: 100%; outline: none; transition: border .2s; }
+  input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+  select option { background: var(--dark); }
+  button { cursor: pointer; border: none; font-size: 14px; font-family: inherit; transition: all .18s; border-radius: 8px; }
+  .btn-gold { background: var(--gold); color: var(--black); font-weight: 700; padding: 12px 24px; letter-spacing: .5px; }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline { background: transparent; border: 1.5px solid var(--gold); color: var(--gold); padding: 10px 20px; font-weight: 600; }
+  .btn-outline:hover { background: var(--gold); color: var(--black); }
+  .btn-ghost { background: var(--card2); color: var(--text); padding: 8px 16px; border: 1px solid var(--border); }
+  .btn-ghost:hover { background: var(--card); border-color: var(--gold); }
+  .btn-danger { background: var(--danger); color: #fff; padding: 8px 16px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+  .badge-gold { background: #3D2E00; color: var(--gold-light); }
+  .badge-green { background: #082818; color: #5DCAA5; }
+  .badge-red { background: #2D1010; color: #F09595; }
+  .screen { display: none; flex-direction: column; min-height: 100vh; }
+  .screen.active { display: flex; }
+  label { font-size: 13px; color: var(--muted); margin-bottom: 4px; display: block; }
+  .form-group { margin-bottom: 16px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .gold-text { color: var(--gold); }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+  nav { background: var(--dark); border-bottom: 1px solid var(--border); padding: 0 20px; display: flex; align-items: center; justify-content: space-between; height: 56px; position: sticky; top: 0; z-index: 100; }
+  nav .logo { font-weight: 800; font-size: 17px; letter-spacing: 1px; color: var(--gold); }
+  nav .nav-links { display: flex; gap: 4px; }
+  nav .nav-links button { background: none; color: var(--muted); padding: 6px 12px; font-size: 13px; border-radius: 6px; border: none; }
+  nav .nav-links button.active, nav .nav-links button:hover { color: var(--gold); background: #2A2200; }
+  .hero { background: linear-gradient(135deg, #0A0A0A 0%, #1A1200 50%, #0A0A0A 100%); padding: 80px 20px 60px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, #C9A84C22 0%, transparent 60%); }
+  .hero h1 { font-size: clamp(28px,6vw,52px); font-weight: 900; letter-spacing: 2px; position: relative; }
+  .hero p { color: var(--muted); max-width: 500px; margin: 16px auto 0; font-size: 16px; line-height: 1.6; position: relative; }
+  .tab-bar { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 20px; overflow-x: auto; }
+  .tab-bar button { background: none; color: var(--muted); border: none; padding: 12px 20px; font-size: 14px; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .tab-bar button.active { color: var(--gold); border-bottom-color: var(--gold); font-weight: 600; }
+  .progress-bar { background: var(--card2); border-radius: 100px; height: 8px; overflow: hidden; }
+  .progress-fill { background: linear-gradient(90deg, var(--gold-dark), var(--gold)); height: 100%; border-radius: 100px; transition: width .5s; }
+  .chatbot-fab { position: fixed; bottom: 24px; right: 24px; background: var(--gold); color: var(--black); border: none; border-radius: 50%; width: 56px; height: 56px; font-size: 24px; cursor: pointer; box-shadow: 0 4px 20px #C9A84C44; z-index: 1000; transition: transform .2s; display: flex; align-items: center; justify-content: center; }
+  .chatbot-fab:hover { transform: scale(1.08); }
+  .chat-panel { position: fixed; bottom: 90px; right: 24px; width: 340px; max-height: 480px; background: var(--dark); border: 1px solid var(--border); border-radius: 16px; display: flex; flex-direction: column; z-index: 999; box-shadow: 0 8px 40px #00000088; }
+  .chat-header { padding: 14px 18px; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+  .chat-messages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-height: 200px; max-height: 300px; }
+  .chat-msg { padding: 10px 14px; border-radius: 12px; font-size: 13px; line-height: 1.5; max-width: 90%; }
+  .chat-msg.ai { background: var(--card2); color: var(--text); align-self: flex-start; border-bottom-left-radius: 4px; }
+  .chat-msg.user { background: var(--gold-dark); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .chat-input-row { padding: 10px; border-top: 1px solid var(--border); display: flex; gap: 8px; }
+  .chat-input-row input { flex: 1; }
+  .leaderboard-row { display: flex; align-items: center; gap: 14px; padding: 12px 16px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; }
+  .rank-badge { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex-shrink: 0; }
+  .xp-pill { background: #3D2E00; color: var(--gold-light); border-radius: 20px; padding: 3px 10px; font-size: 12px; font-weight: 700; margin-left: auto; }
+  .meal-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 10px; }
+  .macro-bar { display: flex; gap: 10px; margin-top: 10px; }
+  .macro-item { flex: 1; background: var(--card2); border-radius: 8px; padding: 8px; text-align: center; }
+  .macro-item .val { font-size: 16px; font-weight: 700; color: var(--gold); }
+  .macro-item .lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .day-pill { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 12px; background: #3D2E00; color: var(--gold-light); margin-right: 6px; margin-bottom: 6px; }
+  .spinner { width: 32px; height: 32px; border: 3px solid var(--border); border-top-color: var(--gold); border-radius: 50%; animation: spin .8s linear infinite; margin: 20px auto; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; text-align: center; }
+  .stat-card .val { font-size: 24px; font-weight: 800; color: var(--gold); }
+  .stat-card .lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .exercise-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: var(--card2); border-radius: 8px; margin-bottom: 8px; }
+  .page-content { max-width: 680px; margin: 0 auto; padding: 20px; width: 100%; }
+  .section-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .lang-select { background: var(--card2); border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 4px 8px; font-size: 12px; cursor: pointer; }
+  .admin-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .admin-table th { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); color: var(--muted); font-weight: 600; }
+  .admin-table td { padding: 10px 12px; border-bottom: 1px solid #222; vertical-align: middle; }
+  .toggle { position: relative; display: inline-block; width: 36px; height: 20px; }
+  .toggle input { opacity: 0; width: 0; height: 0; }
+  .toggle-slider { position: absolute; inset: 0; background: var(--border); border-radius: 20px; cursor: pointer; transition: .3s; }
+  .toggle input:checked + .toggle-slider { background: var(--gold); }
+  .toggle-slider::before { content: ''; position: absolute; left: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: .3s; }
+  .toggle input:checked + .toggle-slider::before { transform: translateX(16px); }
+  .onboarding-step { display: none; }
+  .onboarding-step.active { display: block; }
+  .plan-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 14px; padding: 22px; flex: 1; cursor: pointer; transition: border-color .2s; }
+  .plan-card.featured { border-color: var(--gold); }
+  .plan-card:hover { border-color: var(--gold); }
+  .workout-day { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 12px; overflow: hidden; }
+  .workout-day-header { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 600; }
+  .workout-day-body { padding: 0 16px 16px; display: none; }
+  .workout-day-body.open { display: block; }
+  .notification { position: fixed; top: 70px; right: 20px; background: var(--card); border: 1px solid var(--gold); border-radius: 10px; padding: 12px 18px; z-index: 9999; font-size: 14px; max-width: 300px; animation: slideIn .3s ease; }
+  @keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+</style>
+</head>
+<body>
+
+<!-- SCREEN: LANDING -->
+<div id="screen-landing" class="screen active">
+  <div style="min-height:100vh;display:flex;flex-direction:column;">
+    <nav>
+      <div class="logo">⚡ ELITE FITNESS</div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <select class="lang-select" id="lang-select" onchange="setLang(this.value)">
+          <option value="en">🇬🇧 EN</option>
+          <option value="pt">🇧🇷 PT</option>
+          <option value="es">🇪🇸 ES</option>
+          <option value="fr">🇫🇷 FR</option>
+          <option value="ar">🇸🇦 AR</option>
+          <option value="zh">🇨🇳 ZH</option>
+        </select>
+        <button class="btn-outline" onclick="showAuth('login')" style="padding:8px 18px;">Login</button>
+      </div>
+    </nav>
+    <div class="hero">
+      <div style="font-size:13px;color:var(--gold);letter-spacing:3px;font-weight:700;margin-bottom:12px;">MOZAMBIQUE'S #1 FITNESS PLATFORM</div>
+      <h1 id="hero-title">FORGE YOUR<br><span class="gold-text">ELITE BODY</span></h1>
+      <p id="hero-sub">Stop dreaming. Start training. Get a personalized AI-powered workout plan, compete with others, and transform your body — starting today.</p>
+      <div style="margin-top:32px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn-gold" style="font-size:16px;padding:14px 32px;" onclick="showAuth('signup')">🚀 Start Free Today</button>
+        <button class="btn-outline" style="font-size:15px;" onclick="scrollToFeatures()">See Features</button>
+      </div>
+    </div>
+
+    <div id="features-section" style="padding:60px 20px;max-width:680px;margin:0 auto;width:100%;">
+      <div style="text-align:center;margin-bottom:40px;">
+        <div style="font-size:13px;color:var(--gold);letter-spacing:2px;font-weight:700;margin-bottom:8px;">EVERYTHING YOU NEED</div>
+        <h2 style="font-size:26px;font-weight:800;">Built for Champions</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;">
+        <div class="card" style="text-align:center;">
+          <div style="font-size:28px;margin-bottom:10px;">🤖</div>
+          <div style="font-weight:700;margin-bottom:6px;">AI Workout Plans</div>
+          <div class="small muted">Personalized splits based on your body & goals</div>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:28px;margin-bottom:10px;">🍽️</div>
+          <div style="font-weight:700;margin-bottom:6px;">Meal Plans</div>
+          <div class="small muted">AI-generated nutrition & weekly meal preps</div>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:28px;margin-bottom:10px;">🏆</div>
+          <div style="font-weight:700;margin-bottom:6px;">Leaderboard</div>
+          <div class="small muted">Compete with others, earn XP, climb the ranks</div>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:28px;margin-bottom:10px;">💬</div>
+          <div style="font-weight:700;margin-bottom:6px;">AI Coach</div>
+          <div class="small muted">24/7 fitness chatbot for advice & motivation</div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;padding:20px;border-top:1px solid var(--border);color:var(--muted);font-size:12px;">
+      © 2025 Grupo Elite Fitness · Maputo, Moçambique · <a href="https://wa.me/258849206077" target="_blank" style="color:var(--gold);text-decoration:none;">WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN: AUTH -->
+<div id="screen-auth" class="screen" style="align-items:center;justify-content:center;min-height:100vh;padding:20px;">
+  <div style="width:100%;max-width:420px;">
+    <div style="text-align:center;margin-bottom:30px;">
+      <div class="logo" style="font-size:22px;margin-bottom:6px;">⚡ GRUPO ELITE FITNESS</div>
+      <div class="muted small">Mozambique's Premier Fitness Platform</div>
+    </div>
+    <div class="card">
+      <div class="tab-bar" style="margin:-20px -20px 20px;">
+        <button id="tab-login" class="active" onclick="switchAuthTab('login')">Login</button>
+        <button id="tab-signup" onclick="switchAuthTab('signup')">Sign Up</button>
+      </div>
+
+      <div id="auth-login">
+        <div class="form-group">
+          <label>Email or Phone</label>
+          <input type="text" id="login-email" placeholder="email@example.com or +258..." />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-pass" placeholder="••••••••" />
+        </div>
+        <button class="btn-gold" style="width:100%;font-size:15px;" onclick="doLogin()">Login →</button>
+        <div style="text-align:center;margin-top:14px;">
+          <button class="btn-ghost" style="width:100%;" onclick="doGoogleLogin()">🔵 Continue with Google</button>
+        </div>
+        <div id="login-error" style="color:var(--danger);font-size:13px;margin-top:10px;display:none;"></div>
+      </div>
+
+      <div id="auth-signup" style="display:none;">
+        <div class="row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="signup-fname" placeholder="João" />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="signup-lname" placeholder="Silva" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="signup-email" placeholder="email@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Phone / WhatsApp</label>
+          <input type="tel" id="signup-phone" placeholder="+258 84 920 6077" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="signup-pass" placeholder="Min 6 characters" />
+        </div>
+        <button class="btn-gold" style="width:100%;font-size:15px;" onclick="doSignup()">Create Account →</button>
+        <div id="signup-error" style="color:var(--danger);font-size:13px;margin-top:10px;display:none;"></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:16px;">
+      <button class="btn-ghost" style="font-size:13px;background:none;border:none;color:var(--muted);" onclick="showScreen('screen-landing')">← Back to Home</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN: ONBOARDING -->
+<div id="screen-onboarding" class="screen" style="min-height:100vh;align-items:center;justify-content:center;padding:20px;">
+  <div style="width:100%;max-width:500px;">
+    <div style="text-align:center;margin-bottom:8px;">
+      <div class="logo" style="font-size:18px;">⚡ ELITE FITNESS</div>
+    </div>
+    <div style="margin-bottom:20px;">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px;">
+        <span id="step-label">Step 1 of 3</span>
+        <span id="step-pct">33%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="onboard-progress" style="width:33%"></div></div>
+    </div>
+
+    <div class="onboarding-step active card" id="ob-step-1">
+      <h2 style="font-size:20px;font-weight:800;margin-bottom:4px;">Your Body Stats 💪</h2>
+      <p class="small muted" style="margin-bottom:20px;">We'll use this to build your perfect plan</p>
+      <div class="row">
+        <div class="form-group"><label>Weight (kg)</label><input type="number" id="ob-weight" placeholder="70" /></div>
+        <div class="form-group"><label>Height (cm)</label><input type="number" id="ob-height" placeholder="175" /></div>
+      </div>
+      <div class="row">
+        <div class="form-group"><label>Age</label><input type="number" id="ob-age" placeholder="25" /></div>
+        <div class="form-group"><label>Goal Weight (kg)</label><input type="number" id="ob-goal" placeholder="80" /></div>
+      </div>
+      <button class="btn-gold" style="width:100%;" onclick="obNext(1)">Next →</button>
+    </div>
+
+    <div class="onboarding-step card" id="ob-step-2">
+      <h2 style="font-size:20px;font-weight:800;margin-bottom:4px;">Training Style 🏋️</h2>
+      <p class="small muted" style="margin-bottom:20px;">How and where will you train?</p>
+      <div class="form-group">
+        <label>Training Days Per Week</label>
+        <select id="ob-days">
+          <option value="3">3 days</option>
+          <option value="4">4 days</option>
+          <option value="5">5 days</option>
+          <option value="6">6 days</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Training Type</label>
+        <select id="ob-type">
+          <option value="gym">🏋️ Gym</option>
+          <option value="calisthenics">🤸 Calisthenics (Home)</option>
+          <option value="hybrid">⚡ Hybrid (Home + Gym)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Primary Goal</label>
+        <select id="ob-goal-type">
+          <option value="muscle">💪 Build Muscle</option>
+          <option value="fat_loss">🔥 Lose Fat</option>
+          <option value="both">⚡ Body Recomposition</option>
+          <option value="strength">🏆 Get Stronger</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button class="btn-ghost" style="flex:1;" onclick="obBack(2)">← Back</button>
+        <button class="btn-gold" style="flex:2;" onclick="obNext(2)">Next →</button>
+      </div>
+    </div>
+
+    <div class="onboarding-step card" id="ob-step-3">
+      <h2 style="font-size:20px;font-weight:800;margin-bottom:4px;">Generating Your Plan 🤖</h2>
+      <p class="small muted" style="margin-bottom:20px;">Our AI is building your personalized program</p>
+      <div id="ob-loading" style="text-align:center;padding:20px;">
+        <div class="spinner"></div>
+        <div class="muted small" style="margin-top:10px;">Analyzing your data...</div>
+      </div>
+      <div id="ob-plan-preview" style="display:none;"></div>
+      <div id="ob-done" style="display:none;">
+        <button class="btn-gold" style="width:100%;font-size:16px;padding:14px;" onclick="enterApp()">🚀 Enter My Dashboard</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN: APP (main) -->
+<div id="screen-app" class="screen" style="flex-direction:column;min-height:100vh;">
+  <nav>
+    <div class="logo" style="cursor:pointer;" onclick="setTab('dashboard')">⚡ ELITE</div>
+    <div class="nav-links" id="nav-links">
+      <button onclick="setTab('dashboard')" id="nav-dashboard">Dashboard</button>
+      <button onclick="setTab('workout')" id="nav-workout">Workout</button>
+      <button onclick="setTab('nutrition')" id="nav-nutrition">Nutrition</button>
+      <button onclick="setTab('leaderboard')" id="nav-leaderboard">🏆 Ranks</button>
+      <button onclick="setTab('reminders')" id="nav-reminders">Reminders</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <select class="lang-select" onchange="setLang(this.value)">
+        <option value="en">EN</option><option value="pt">PT</option><option value="es">ES</option>
+        <option value="fr">FR</option><option value="ar">AR</option><option value="zh">ZH</option>
+      </select>
+      <button class="btn-ghost" style="font-size:12px;padding:6px 12px;" onclick="showProfile()">👤</button>
+      <button class="btn-ghost" id="admin-btn" style="display:none;font-size:12px;padding:6px 12px;" onclick="setTab('admin')">⚙️ Admin</button>
+    </div>
+  </nav>
+
+  <div class="page-content" id="app-content"></div>
+</div>
+
+<!-- Chat FAB -->
+<button class="chatbot-fab" id="chat-fab" style="display:none;" onclick="toggleChat()">💬</button>
+<div class="chat-panel" id="chat-panel" style="display:none;">
+  <div class="chat-header">
+    <span>🤖 Elite Coach AI</span>
+    <button style="background:none;border:none;color:var(--muted);font-size:18px;cursor:pointer;" onclick="toggleChat()">×</button>
+  </div>
+  <div class="chat-messages" id="chat-messages"></div>
+  <div class="chat-input-row">
+    <input type="text" id="chat-input" placeholder="Ask anything..." onkeydown="if(event.key==='Enter')sendChat()" />
+    <button class="btn-gold" style="padding:8px 14px;font-size:13px;" onclick="sendChat()">→</button>
+  </div>
+</div>
+
+<div id="notif" class="notification" style="display:none;"></div>
+
+<script>
+const ADMIN_EMAIL = 'admin@grupoelite.com';
+const API_KEY_MISSING = 'sk-ant-missing';
+
+let currentUser = null;
+let chatOpen = false;
+let chatHistory = [];
+let currentTab = 'dashboard';
+let users = {};
+let currentLang = 'en';
+
+const LANGS = {
+  en: { hero_title: 'FORGE YOUR\nELITE BODY', hero_sub: "Stop dreaming. Start training. Get a personalized AI-powered workout plan, compete with others, and transform your body — starting today." },
+  pt: { hero_title: 'FORJE SEU\nCORPO ELITE', hero_sub: "Pare de sonhar. Comece a treinar. Obtenha um plano personalizado com IA e transforme seu corpo — a partir de hoje." },
+  es: { hero_title: 'FORJA TU\nCUERPO ÉLITE', hero_sub: "Deja de soñar. Empieza a entrenar. Obtén un plan personalizado con IA y transforma tu cuerpo — desde hoy." },
+  fr: { hero_title: 'FORGEZ VOTRE\nCORPS ÉLITE', hero_sub: "Arrêtez de rêver. Commencez à vous entraîner. Obtenez un plan personnalisé par IA et transformez votre corps — dès aujourd'hui." },
+  ar: { hero_title: 'ابنِ جسمك\nالنخبة', hero_sub: "توقف عن الحلم. ابدأ التدريب. احصل على خطة مخصصة بالذكاء الاصطناعي وحوّل جسمك — ابتداءً من اليوم." },
+  zh: { hero_title: '锻造你的\n精英体魄', hero_sub: "停止做梦，开始训练。获取AI个性化健身计划，与他人竞争，从今天开始改变你的身体。" }
+};
+
+function setLang(l) {
+  currentLang = l;
+  const d = LANGS[l] || LANGS.en;
+  const ht = document.getElementById('hero-title');
+  const hs = document.getElementById('hero-sub');
+  if (ht) ht.innerHTML = d.hero_title.replace('\n','<br>');
+  if (hs) hs.textContent = d.hero_sub;
+}
+
+async function storage_get(key) {
+  try { const r = await window.storage.get(key); return r ? JSON.parse(r.value) : null; } catch { return null; }
+}
+async function storage_set(key, val) {
+  try { await window.storage.set(key, JSON.stringify(val)); } catch {}
+}
+
+async function loadUsers() {
+  const u = await storage_get('gef_users');
+  users = u || {};
+  const me = await storage_get('gef_current');
+  if (me && users[me]) { currentUser = users[me]; enterApp(); }
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function showAuth(tab) { showScreen('screen-auth'); switchAuthTab(tab); }
+function switchAuthTab(t) {
+  document.getElementById('auth-login').style.display = t==='login'?'block':'none';
+  document.getElementById('auth-signup').style.display = t==='signup'?'block':'none';
+  document.getElementById('tab-login').className = t==='login'?'active':'';
+  document.getElementById('tab-signup').className = t==='signup'?'active':'';
+}
+function scrollToFeatures() { document.getElementById('features-section').scrollIntoView({behavior:'smooth'}); }
+
+function getFingerprint() { return btoa(navigator.userAgent).slice(0,16); }
+
+async function doLogin() {
+  const id = document.getElementById('login-email').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  const err = document.getElementById('login-error');
+  if (!id || !pass) { err.textContent='Please fill all fields'; err.style.display='block'; return; }
+  const key = id.toLowerCase().replace(/\s/g,'');
+  if (!users[key]) { err.textContent='Account not found. Please sign up.'; err.style.display='block'; return; }
+  if (users[key].pass !== btoa(pass)) { err.textContent='Wrong password.'; err.style.display='block'; return; }
+  currentUser = users[key];
+  currentUser.session = getFingerprint();
+  users[key] = currentUser;
+  await storage_set('gef_users', users);
+  await storage_set('gef_current', key);
+  err.style.display='none';
+  if (!currentUser.onboarded) { showScreen('screen-onboarding'); }
+  else { enterApp(); }
+}
+
+async function doGoogleLogin() {
+  const name = 'Google User';
+  const key = 'google_' + Math.random().toString(36).slice(2,8);
+  users[key] = { key, name, email: key+'@gmail.com', phone:'', pass:'', xp:0, level:1, onboarded:false, isAdmin:false, createdAt: Date.now(), workoutLog:[], calorieLog:[], features:{reminders:true,leaderboard:true,chat:true} };
+  currentUser = users[key];
+  await storage_set('gef_users', users);
+  await storage_set('gef_current', key);
+  showScreen('screen-onboarding');
+}
+
+async function doSignup() {
+  const fn = document.getElementById('signup-fname').value.trim();
+  const ln = document.getElementById('signup-lname').value.trim();
+  const em = document.getElementById('signup-email').value.trim().toLowerCase();
+  const ph = document.getElementById('signup-phone').value.trim();
+  const pw = document.getElementById('signup-pass').value;
+  const err = document.getElementById('signup-error');
+  if (!fn||!em||!pw) { err.textContent='Please fill required fields'; err.style.display='block'; return; }
+  if (pw.length<6) { err.textContent='Password must be at least 6 characters'; err.style.display='block'; return; }
+  const key = em.replace(/[^a-z0-9]/g,'_');
+  if (users[key]) { err.textContent='Email already registered.'; err.style.display='block'; return; }
+  const isAdmin = em === ADMIN_EMAIL;
+  users[key] = { key, name: fn+' '+ln, email:em, phone:ph, pass:btoa(pw), xp:0, level:1, onboarded:false, isAdmin, createdAt:Date.now(), workoutLog:[], calorieLog:[], features:{reminders:true,leaderboard:true,chat:true} };
+  currentUser = users[key];
+  await storage_set('gef_users', users);
+  await storage_set('gef_current', key);
+  err.style.display='none';
+  showScreen('screen-onboarding');
+}
+
+function obNext(step) {
+  if (step===1) {
+    if (!document.getElementById('ob-weight').value || !document.getElementById('ob-height').value || !document.getElementById('ob-age').value) { showNotif('Please fill all fields'); return; }
+    document.getElementById('ob-step-1').classList.remove('active');
+    document.getElementById('ob-step-2').classList.add('active');
+    document.getElementById('step-label').textContent='Step 2 of 3';
+    document.getElementById('step-pct').textContent='66%';
+    document.getElementById('onboard-progress').style.width='66%';
+  } else if (step===2) {
+    document.getElementById('ob-step-2').classList.remove('active');
+    document.getElementById('ob-step-3').classList.add('active');
+    document.getElementById('step-label').textContent='Step 3 of 3';
+    document.getElementById('step-pct').textContent='100%';
+    document.getElementById('onboard-progress').style.width='100%';
+    generatePlan();
+  }
+}
+function obBack(step) {
+  if (step===2) {
+    document.getElementById('ob-step-2').classList.remove('active');
+    document.getElementById('ob-step-1').classList.add('active');
+    document.getElementById('step-label').textContent='Step 1 of 3';
+    document.getElementById('step-pct').textContent='33%';
+    document.getElementById('onboard-progress').style.width='33%';
+  }
+}
+
+async function generatePlan() {
+  const w=document.getElementById('ob-weight').value;
+  const h=document.getElementById('ob-height').value;
+  const a=document.getElementById('ob-age').value;
+  const gw=document.getElementById('ob-goal').value;
+  const days=document.getElementById('ob-days').value;
+  const type=document.getElementById('ob-type').value;
+  const goal=document.getElementById('ob-goal-type').value;
+  const bmi = (w / ((h/100)**2)).toFixed(1);
+  const tdee = Math.round((10*w + 6.25*h - 5*a + (goal==='fat_loss'?-500:goal==='muscle'?300:0)));
+
+  const prompt = `You are an elite fitness coach. Create a complete fitness plan in JSON format ONLY (no extra text, no markdown).
+
+User: weight=${w}kg, height=${h}cm, age=${a}, goalWeight=${gw}kg, trainingDays=${days}/week, trainingType=${type}, goal=${goal}, BMI=${bmi}, calorie_target=${tdee}
+
+Return this exact JSON structure:
+{
+  "split": "name of the split (Arnold/PPL/Upper-Lower/FBEOD/Full Body EOD)",
+  "split_reason": "1 sentence why this split",
+  "calorie_target": ${tdee},
+  "bmi": ${bmi},
+  "weekly_routine": [
+    {"day": "Monday", "focus": "Chest & Triceps", "exercises": [{"name":"Bench Press","sets":4,"reps":"8-10","progressive":"add 2.5kg when you hit top of rep range"}]},
+    {"day": "Tuesday", "focus": "Back & Biceps", "exercises": [...]},
+    {"day": "Wednesday", "focus": "Rest/Active Recovery", "exercises": []},
+    {"day": "Thursday", "focus": "Shoulders", "exercises": [...]},
+    {"day": "Friday", "focus": "Legs", "exercises": [...]},
+    {"day": "Saturday", "focus": "Arms & Core", "exercises": []},
+    {"day": "Sunday", "focus": "Rest", "exercises": []}
+  ],
+  "meal_plan": {
+    "daily_calories": ${tdee},
+    "macros": {"protein_g": 160, "carbs_g": 220, "fat_g": 70},
+    "days": [
+      {"day": "Monday", "meals": [
+        {"name":"Breakfast","foods":["Oats 80g","Eggs 3 whole","Banana"],"calories":550,"prep":"Cook oats, scramble eggs"},
+        {"name":"Lunch","foods":["Chicken breast 200g","Brown rice 150g","Salad"],"calories":650,"prep":"Grill chicken, steam rice"},
+        {"name":"Dinner","foods":["Beef 180g","Sweet potato","Broccoli"],"calories":700,"prep":"Pan fry beef, bake potato"},
+        {"name":"Snack","foods":["Peanut butter 2tbsp","Apple"],"calories":280,"prep":"Ready to eat"}
+      ]}
+    ]
+  }
+}`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1800,
+        messages:[{role:'user',content:prompt}]
+      })
+    });
+    const data = await res.json();
+    const text = data.content?.map(i=>i.text||'').join('');
+    const json = JSON.parse(text.replace(/```json|```/g,'').trim());
+    currentUser.plan = json;
+    currentUser.stats = {weight:+w,height:+h,age:+a,goalWeight:+gw,days:+days,type,goal,bmi:+bmi};
+  } catch(e) {
+    currentUser.plan = getDefaultPlan(+w,+h,+a,+gw,+days,type,goal);
+    currentUser.stats = {weight:+w,height:+h,age:+a,goalWeight:+gw,days:+days,type,goal,bmi:+bmi};
+  }
+
+  currentUser.onboarded = true;
+  users[currentUser.key] = currentUser;
+  await storage_set('gef_users', users);
+
+  document.getElementById('ob-loading').style.display='none';
+  document.getElementById('ob-plan-preview').style.display='block';
+  document.getElementById('ob-plan-preview').innerHTML = `
+    <div style="background:var(--card2);border-radius:10px;padding:16px;margin-bottom:16px;">
+      <div style="font-size:13px;color:var(--muted);margin-bottom:4px;">YOUR SPLIT</div>
+      <div style="font-size:20px;font-weight:800;color:var(--gold);">${currentUser.plan.split}</div>
+      <div style="font-size:13px;color:var(--muted);margin-top:4px;">${currentUser.plan.split_reason}</div>
+    </div>
+    <div class="row">
+      <div class="stat-card"><div class="val">${currentUser.plan.calorie_target}</div><div class="lbl">Daily Calories</div></div>
+      <div class="stat-card"><div class="val">${currentUser.plan.meal_plan?.macros?.protein_g||160}g</div><div class="lbl">Protein Goal</div></div>
+    </div>
+    <div style="margin-top:10px;font-size:13px;color:var(--muted);text-align:center;">✅ Full workout & meal plan ready!</div>
+  `;
+  document.getElementById('ob-done').style.display='block';
+}
+
+function getDefaultPlan(w,h,a,gw,days,type,goal) {
+  const tdee = Math.round(10*w+6.25*h-5*a+(goal==='fat_loss'?-500:300));
+  return {
+    split: days<=3?'Full Body EOD':days===4?'Upper-Lower':'PPL',
+    split_reason: 'Best for your training frequency and goal.',
+    calorie_target: tdee,
+    bmi: (w/((h/100)**2)).toFixed(1),
+    weekly_routine: [
+      {day:'Monday',focus:'Push (Chest/Shoulders/Triceps)',exercises:[{name:'Bench Press',sets:4,reps:'8-10',progressive:'Add 2.5kg each week'},{name:'Overhead Press',sets:3,reps:'8-10',progressive:'Add 2.5kg each week'},{name:'Tricep Pushdowns',sets:3,reps:'12-15',progressive:'Add 5kg each week'}]},
+      {day:'Tuesday',focus:'Pull (Back/Biceps)',exercises:[{name:'Barbell Row',sets:4,reps:'8-10',progressive:'Add 5kg each week'},{name:'Lat Pulldown',sets:3,reps:'10-12',progressive:'Add 5kg each week'},{name:'Bicep Curls',sets:3,reps:'12-15',progressive:'Add 2.5kg each week'}]},
+      {day:'Wednesday',focus:'Rest / Active Recovery',exercises:[]},
+      {day:'Thursday',focus:'Legs',exercises:[{name:'Squat',sets:4,reps:'6-8',progressive:'Add 5kg each week'},{name:'Romanian Deadlift',sets:3,reps:'10-12',progressive:'Add 5kg each week'},{name:'Leg Press',sets:3,reps:'12-15',progressive:'Add 10kg each week'}]},
+      {day:'Friday',focus:'Push + Arms',exercises:[{name:'Incline Dumbbell Press',sets:3,reps:'10-12',progressive:'Add 2kg each week'},{name:'Lateral Raises',sets:3,reps:'15-20',progressive:'Add 2kg each session'},{name:'Skull Crushers',sets:3,reps:'12-15',progressive:'Add 2.5kg each week'}]},
+      {day:'Saturday',focus:'Pull + Core',exercises:[{name:'Deadlift',sets:3,reps:'5',progressive:'Add 5-10kg each week'},{name:'Cable Rows',sets:3,reps:'12',progressive:'Add 5kg each week'},{name:'Plank',sets:3,reps:'60s',progressive:'Increase by 10s each week'}]},
+      {day:'Sunday',focus:'Rest',exercises:[]}
+    ],
+    meal_plan:{
+      daily_calories:tdee,
+      macros:{protein_g:Math.round(w*2.2),carbs_g:Math.round(tdee*0.45/4),fat_g:Math.round(tdee*0.25/9)},
+      days:[{day:'Monday',meals:[
+        {name:'Breakfast',foods:['Oats 80g','3 eggs','Banana'],calories:550,prep:'Cook oats in water, scramble eggs with olive oil.'},
+        {name:'Lunch',foods:['Chicken breast 200g','Brown rice 150g','Salad'],calories:680,prep:'Grill chicken, steam rice, mix salad.'},
+        {name:'Dinner',foods:['Beef mince 180g','Sweet potato 200g','Broccoli'],calories:720,prep:'Pan fry beef, bake sweet potato.'},
+        {name:'Snack',foods:['Peanut butter 2tbsp','Apple'],calories:280,prep:'Ready to eat.'}
+      ]}]
+    }
+  };
+}
+
+function enterApp() {
+  showScreen('screen-app');
+  document.getElementById('chat-fab').style.display='flex';
+  if (currentUser.isAdmin) document.getElementById('admin-btn').style.display='inline-block';
+  setTab('dashboard');
+  initChat();
+}
+
+function setTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.nav-links button').forEach(b=>b.classList.remove('active'));
+  const nb = document.getElementById('nav-'+tab);
+  if(nb) nb.classList.add('active');
+  renderTab(tab);
+}
+
+function renderTab(tab) {
+  const c = document.getElementById('app-content');
+  if(tab==='dashboard') c.innerHTML = renderDashboard();
+  else if(tab==='workout') c.innerHTML = renderWorkout();
+  else if(tab==='nutrition') c.innerHTML = renderNutrition();
+  else if(tab==='leaderboard') c.innerHTML = renderLeaderboard();
+  else if(tab==='reminders') c.innerHTML = renderReminders();
+  else if(tab==='admin') c.innerHTML = renderAdmin();
+}
+
+function renderDashboard() {
+  const u = currentUser;
+  const p = u.plan || {};
+  const logs = u.workoutLog || [];
+  const todayLogs = logs.filter(l=>new Date(l.date).toDateString()===new Date().toDateString());
+  const streak = calcStreak(logs);
+  const levelXP = [0,100,250,500,900,1400,2000,2800,3800,5000];
+  const lvl = u.level||1;
+  const nextXP = levelXP[Math.min(lvl,levelXP.length-1)];
+  const curXP = u.xp||0;
+  const pct = Math.min(100,Math.round((curXP/nextXP)*100));
+  const allU = Object.values(users).sort((a,b)=>(b.xp||0)-(a.xp||0));
+  const rank = allU.findIndex(x=>x.key===u.key)+1;
+  return `
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+      <div>
+        <div style="font-size:13px;color:var(--muted);">Welcome back</div>
+        <div style="font-size:22px;font-weight:800;">${u.name} 👋</div>
+      </div>
+      <span class="badge badge-gold">Level ${lvl}</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="val">${curXP}</div><div class="lbl">Total XP</div></div>
+      <div class="stat-card"><div class="val">#${rank}</div><div class="lbl">Global Rank</div></div>
+      <div class="stat-card"><div class="val">${streak}</div><div class="lbl">Day Streak 🔥</div></div>
+      <div class="stat-card"><div class="val">${logs.length}</div><div class="lbl">Workouts Done</div></div>
+    </div>
+    <div class="card" style="margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="font-size:13px;font-weight:600;">XP to Level ${lvl+1}</span>
+        <span class="muted small">${curXP} / ${nextXP}</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+    </div>
+    ${p.split?`<div class="card" style="margin-bottom:16px;">
+      <div class="section-title">🏋️ Your Split</div>
+      <div style="font-size:18px;font-weight:800;color:var(--gold);margin-bottom:4px;">${p.split}</div>
+      <div class="small muted">${p.split_reason||''}</div>
+      <button class="btn-outline" style="margin-top:12px;width:100%;" onclick="setTab('workout')">View Full Routine →</button>
+    </div>`:''}
+    <div class="card">
+      <div class="section-title">📅 Today</div>
+      ${todayLogs.length===0?`<div class="muted small" style="text-align:center;padding:20px;">No workout logged today.<br>
+      <button class="btn-gold" style="margin-top:12px;" onclick="setTab('workout')">Log Workout</button></div>`
+      :`<div>${todayLogs.map(l=>`<div class="exercise-row"><span>${l.name}</span><span class="badge badge-gold">+${l.xp}xp</span></div>`).join('')}</div>`}
+    </div>
+  </div>`;
+}
+
+function calcStreak(logs) {
+  if (!logs.length) return 0;
+  const days = [...new Set(logs.map(l=>new Date(l.date).toDateString()))].sort();
+  let streak = 1, today = new Date().toDateString();
+  if (days[days.length-1]!==today) return 0;
+  for (let i=days.length-1;i>0;i--) {
+    const d1=new Date(days[i]), d2=new Date(days[i-1]);
+    const diff=(d1-d2)/(1000*60*60*24);
+    if (diff===1) streak++;
+    else break;
+  }
+  return streak;
+}
+
+function renderWorkout() {
+  const p = currentUser.plan;
+  if (!p || !p.weekly_routine) return `<div class="card" style="text-align:center;padding:40px;">No plan yet. Please complete onboarding.</div>`;
+  const days = p.weekly_routine;
+  return `
+  <div>
+    <div class="section-title">🏋️ Weekly Routine — ${p.split}</div>
+    ${days.map((d,i)=>`
+      <div class="workout-day" id="wday-${i}">
+        <div class="workout-day-header" onclick="toggleDay(${i})">
+          <div>
+            <span class="day-pill">${d.day}</span>
+            <span style="font-weight:600;">${d.focus}</span>
+          </div>
+          <span style="color:var(--gold);">${d.exercises.length>0?d.exercises.length+' exercises':'Rest ✓'}</span>
+        </div>
+        <div class="workout-day-body" id="wday-body-${i}">
+          ${d.exercises.length===0?`<div class="muted small" style="padding:10px 0;">Active recovery — light walk, stretch, or yoga.</div>`:
+          d.exercises.map(e=>`
+            <div class="exercise-row">
+              <div>
+                <div style="font-weight:600;">${e.name}</div>
+                <div class="small muted">${e.sets} sets × ${e.reps}</div>
+                <div class="small" style="color:var(--gold);margin-top:2px;">📈 ${e.progressive}</div>
+              </div>
+              <button class="btn-gold" style="padding:6px 12px;font-size:12px;" onclick="logExercise('${e.name.replace(/'/g,"\\'")}')">Log ✓</button>
+            </div>`).join('')}
+          ${d.exercises.length>0?`<button class="btn-outline" style="width:100%;margin-top:10px;" onclick="logFullDay('${d.day}',${i})">✅ Log Entire Day (+50 XP)</button>`:''}
+        </div>
+      </div>`).join('')}
+  </div>`;
+}
+
+function toggleDay(i) {
+  const b = document.getElementById('wday-body-'+i);
+  b.classList.toggle('open');
+}
+
+async function logExercise(name) {
+  if (!currentUser.workoutLog) currentUser.workoutLog=[];
+  const entry = {name, date: new Date().toISOString(), xp:15};
+  currentUser.workoutLog.push(entry);
+  currentUser.xp = (currentUser.xp||0)+15;
+  await saveUser();
+  showNotif('✅ '+name+' logged! +15 XP');
+}
+
+async function logFullDay(day, i) {
+  if (!currentUser.workoutLog) currentUser.workoutLog=[];
+  const d = currentUser.plan.weekly_routine[i];
+  d.exercises.forEach(e=>{
+    currentUser.workoutLog.push({name:e.name,date:new Date().toISOString(),xp:10});
+  });
+  currentUser.workoutLog.push({name:`Full Day: ${day}`,date:new Date().toISOString(),xp:50});
+  currentUser.xp = (currentUser.xp||0)+50+(d.exercises.length*10);
+  currentUser.level = calcLevel(currentUser.xp);
+  await saveUser();
+  showNotif('🔥 '+day+' complete! +'+( 50+d.exercises.length*10)+' XP');
+  setTab('workout');
+}
+
+function calcLevel(xp) {
+  const levels=[0,100,250,500,900,1400,2000,2800,3800,5000];
+  let l=1;
+  for(let i=1;i<levels.length;i++){if(xp>=levels[i])l=i+1;}
+  return l;
+}
+
+function renderNutrition() {
+  const p = currentUser.plan;
+  const macros = p?.meal_plan?.macros || {protein_g:160,carbs_g:220,fat_g:70};
+  const cal = p?.calorie_target || 2000;
+  const today = new Date().toDateString();
+  const todayLog = (currentUser.calorieLog||[]).filter(l=>new Date(l.date).toDateString()===today);
+  const logged = todayLog.reduce((a,b)=>a+(b.cal||0),0);
+  const pct = Math.min(100,Math.round((logged/cal)*100));
+  const meal = p?.meal_plan?.days?.[0];
+  return `
+  <div>
+    <div class="section-title">🍽️ Nutrition</div>
+    <div class="card" style="margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="font-weight:700;">Daily Calories</span>
+        <span class="gold-text">${logged} / ${cal} kcal</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div class="macro-bar" style="margin-top:14px;">
+        <div class="macro-item"><div class="val">${macros.protein_g}g</div><div class="lbl">Protein</div></div>
+        <div class="macro-item"><div class="val">${macros.carbs_g}g</div><div class="lbl">Carbs</div></div>
+        <div class="macro-item"><div class="val">${macros.fat_g}g</div><div class="lbl">Fat</div></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;margin-bottom:16px;">
+      <input type="number" id="cal-input" placeholder="Calories" style="flex:1;" />
+      <input type="text" id="meal-input" placeholder="Meal name" style="flex:2;" />
+      <button class="btn-gold" onclick="logCalories()" style="flex:1;white-space:nowrap;">+ Log</button>
+    </div>
+    ${todayLog.length>0?`<div class="card" style="margin-bottom:16px;">
+      <div style="font-weight:600;margin-bottom:10px;">Today's Log</div>
+      ${todayLog.map(l=>`<div class="exercise-row"><span>${l.meal}</span><span class="badge badge-gold">${l.cal} kcal</span></div>`).join('')}
+    </div>`:''}
+    ${meal?`<div class="section-title" style="margin-top:8px;">📋 Today's Meal Plan</div>
+    ${meal.meals.map(m=>`<div class="meal-card">
+      <div style="font-weight:700;margin-bottom:6px;">${m.name} <span class="badge badge-gold">${m.calories} kcal</span></div>
+      <div class="small" style="color:var(--muted);margin-bottom:6px;">${m.foods.join(' · ')}</div>
+      <div class="small gold-text">🍳 ${m.prep}</div>
+    </div>`).join('')}`:''}
+  </div>`;
+}
+
+async function logCalories() {
+  const cal = parseInt(document.getElementById('cal-input').value);
+  const meal = document.getElementById('meal-input').value||'Meal';
+  if (!cal||cal<=0) { showNotif('Enter valid calories'); return; }
+  if (!currentUser.calorieLog) currentUser.calorieLog=[];
+  currentUser.calorieLog.push({cal,meal,date:new Date().toISOString()});
+  await saveUser();
+  showNotif('🍽️ Logged '+cal+' kcal');
+  setTab('nutrition');
+}
+
+function renderLeaderboard() {
+  const all = Object.values(users).sort((a,b)=>(b.xp||0)-(a.xp||0));
+  const medals = ['🥇','🥈','🥉'];
+  return `
+  <div>
+    <div class="section-title">🏆 Elite Leaderboard</div>
+    <div class="card" style="text-align:center;margin-bottom:20px;background:linear-gradient(135deg,#1A1200,#2A1E00);">
+      <div class="muted small">Your Rank</div>
+      <div style="font-size:36px;font-weight:900;color:var(--gold);">#${all.findIndex(u=>u.key===currentUser.key)+1}</div>
+      <div class="small muted">of ${all.length} athletes</div>
+    </div>
+    ${all.map((u,i)=>`
+      <div class="leaderboard-row" style="${u.key===currentUser.key?'border-color:var(--gold);background:linear-gradient(90deg,var(--card),#1A1200)':''}">
+        <div class="rank-badge" style="background:${i<3?['#3D2E00','#252525','#2D1E00'][i]:'var(--card2)'};color:${i<3?['var(--gold-light)','#aaa','#CD7F32'][i]:'var(--muted)'}">
+          ${medals[i]||i+1}
+        </div>
+        <div>
+          <div style="font-weight:700;">${u.name} ${u.key===currentUser.key?'<span class="badge badge-gold" style="font-size:10px;">YOU</span>':''}</div>
+          <div class="small muted">Level ${u.level||1}</div>
+        </div>
+        <div class="xp-pill">${u.xp||0} XP</div>
+      </div>`).join('')}
+    <div class="card" style="margin-top:20px;text-align:center;">
+      <div class="muted small">💡 Earn XP by logging workouts. Every exercise = 15 XP, full day = 50 XP bonus!</div>
+    </div>
+  </div>`;
+}
+
+function renderReminders() {
+  const phone = currentUser.phone||'';
+  return `
+  <div>
+    <div class="section-title">⏰ WhatsApp Reminders</div>
+    <div class="card" style="margin-bottom:16px;border-color:var(--gold);">
+      <div style="font-size:12px;background:#3D2E00;color:var(--gold-light);padding:6px 12px;border-radius:6px;margin-bottom:12px;font-weight:600;">⚡ Full automation coming soon via WhatsApp Business API</div>
+      <p class="small muted" style="margin-bottom:16px;">Set your preferred times, then click the button to open a pre-filled WhatsApp message.</p>
+      <div class="form-group"><label>Your WhatsApp Number</label><input type="tel" id="rem-phone" value="${phone}" placeholder="+258 84 920 6077" /></div>
+      <div class="row">
+        <div class="form-group"><label>Meal Reminder Time</label><input type="time" id="rem-meal" value="08:00" /></div>
+        <div class="form-group"><label>Workout Reminder Time</label><input type="time" id="rem-workout" value="17:00" /></div>
+      </div>
+      <button class="btn-gold" style="width:100%;margin-bottom:10px;" onclick="saveReminders()">💾 Save Preferences</button>
+      <button class="btn-outline" style="width:100%;" onclick="openWaReminder()">📱 Open WhatsApp Reminder</button>
+    </div>
+    <div class="card">
+      <div class="section-title" style="font-size:15px;">How it works</div>
+      <div class="small muted" style="line-height:2;">
+        1. Save your number & reminder times above<br>
+        2. Click "Open WhatsApp Reminder" to send a reminder to yourself<br>
+        3. In the future, automated messages will be sent at your chosen times<br>
+        4. You can also contact your coach via WhatsApp: <a href="https://wa.me/258849206077" target="_blank" style="color:var(--gold);">+258 849 206 077</a>
+      </div>
+    </div>
+  </div>`;
+}
+
+async function saveReminders() {
+  currentUser.phone = document.getElementById('rem-phone').value;
+  currentUser.reminderMeal = document.getElementById('rem-meal').value;
+  currentUser.reminderWorkout = document.getElementById('rem-workout').value;
+  await saveUser();
+  showNotif('✅ Reminder preferences saved!');
+}
+
+function openWaReminder() {
+  const phone = document.getElementById('rem-phone').value.replace(/\D/g,'');
+  const meal = document.getElementById('rem-meal').value;
+  const workout = document.getElementById('rem-workout').value;
+  const msg = encodeURIComponent(`🏋️ *Grupo Elite Fitness Reminder*\n\n⏰ Meal time: ${meal}\n💪 Workout time: ${workout}\n\nStay consistent. Stay Elite! ⚡`);
+  window.open(`https://wa.me/${phone||'258849206077'}?text=${msg}`, '_blank');
+}
+
+function renderAdmin() {
+  if (!currentUser.isAdmin) return `<div class="card" style="text-align:center;padding:40px;"><div style="font-size:40px;">🔒</div><div>Admin access only.</div></div>`;
+  const all = Object.values(users);
+  return `
+  <div>
+    <div class="section-title">⚙️ Admin Panel</div>
+    <div class="stat-grid" style="margin-bottom:20px;">
+      <div class="stat-card"><div class="val">${all.length}</div><div class="lbl">Total Users</div></div>
+      <div class="stat-card"><div class="val">${all.filter(u=>u.onboarded).length}</div><div class="lbl">Active</div></div>
+      <div class="stat-card"><div class="val">${all.reduce((a,u)=>a+(u.xp||0),0)}</div><div class="lbl">Total XP</div></div>
+      <div class="stat-card"><div class="val">${all.reduce((a,u)=>a+(u.workoutLog?.length||0),0)}</div><div class="lbl">Total Workouts</div></div>
+    </div>
+    <div class="card" style="margin-bottom:20px;">
+      <div class="section-title" style="font-size:15px;">Edit Site Branding</div>
+      <div class="form-group"><label>Site Name</label><input type="text" id="admin-name" value="Grupo Elite Fitness" /></div>
+      <div class="form-group"><label>Hero Title</label><input type="text" id="admin-hero" value="FORGE YOUR ELITE BODY" /></div>
+      <div class="row">
+        <div class="form-group"><label>Accent Color</label><input type="color" id="admin-color" value="#C9A84C" style="height:40px;cursor:pointer;" /></div>
+        <div class="form-group" style="display:flex;align-items:flex-end;"><button class="btn-gold" onclick="applyBranding()" style="width:100%;">Apply</button></div>
+      </div>
+    </div>
+    <div class="card" style="overflow-x:auto;">
+      <div class="section-title" style="font-size:15px;">Users</div>
+      <table class="admin-table">
+        <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>XP</th><th>Chat</th><th>Board</th><th>Admin</th></tr></thead>
+        <tbody>
+          ${all.map(u=>`<tr>
+            <td>${u.name}</td>
+            <td style="color:var(--muted);font-size:12px;">${u.email}</td>
+            <td style="font-size:12px;">${u.phone||'-'}</td>
+            <td><span class="badge badge-gold">${u.xp||0}</span></td>
+            <td><label class="toggle"><input type="checkbox" ${u.features?.chat!==false?'checked':''} onchange="toggleFeature('${u.key}','chat',this.checked)" /><span class="toggle-slider"></span></label></td>
+            <td><label class="toggle"><input type="checkbox" ${u.features?.leaderboard!==false?'checked':''} onchange="toggleFeature('${u.key}','leaderboard',this.checked)" /><span class="toggle-slider"></span></label></td>
+            <td><label class="toggle"><input type="checkbox" ${u.isAdmin?'checked':''} onchange="toggleAdmin('${u.key}',this.checked)" /><span class="toggle-slider"></span></label></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+async function toggleFeature(key, feat, val) {
+  if (!users[key].features) users[key].features={};
+  users[key].features[feat] = val;
+  await storage_set('gef_users', users);
+  showNotif('Feature updated');
+}
+async function toggleAdmin(key, val) {
+  users[key].isAdmin = val;
+  await storage_set('gef_users', users);
+  showNotif('Admin status updated');
+}
+function applyBranding() {
+  const color = document.getElementById('admin-color').value;
+  document.documentElement.style.setProperty('--gold', color);
+  showNotif('✅ Branding updated!');
+}
+
+function showProfile() {
+  const u = currentUser;
+  document.getElementById('app-content').innerHTML = `
+  <div>
+    <div class="section-title">👤 Profile</div>
+    <div class="card" style="margin-bottom:16px;">
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px;">
+        <div style="width:56px;height:56px;border-radius:50%;background:var(--gold-dark);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:var(--gold-light);">${u.name[0]}</div>
+        <div>
+          <div style="font-size:18px;font-weight:800;">${u.name}</div>
+          <div class="small muted">${u.email}</div>
+        </div>
+      </div>
+      ${u.stats?`
+      <div class="row">
+        <div class="stat-card"><div class="val">${u.stats.weight}kg</div><div class="lbl">Current Weight</div></div>
+        <div class="stat-card"><div class="val">${u.stats.goalWeight}kg</div><div class="lbl">Goal Weight</div></div>
+        <div class="stat-card"><div class="val">${u.stats.bmi}</div><div class="lbl">BMI</div></div>
+        <div class="stat-card"><div class="val">${u.stats.days}x/wk</div><div class="lbl">Training Days</div></div>
+      </div>`:''}
+    </div>
+    <button class="btn-danger" style="width:100%;" onclick="logout()">🚪 Logout</button>
+  </div>`;
+}
+
+async function logout() {
+  await storage_set('gef_current', null);
+  currentUser = null;
+  document.getElementById('chat-fab').style.display='none';
+  document.getElementById('chat-panel').style.display='none';
+  showScreen('screen-landing');
+}
+
+async function saveUser() {
+  users[currentUser.key] = currentUser;
+  await storage_set('gef_users', users);
+}
+
+function initChat() {
+  if (chatHistory.length===0) {
+    chatHistory=[{role:'assistant',content:`Hey ${currentUser.name}! 💪 I'm your Elite Coach. Ask me anything about training, nutrition, or your plan!`}];
+    renderChat();
+  }
+}
+function toggleChat() {
+  chatOpen = !chatOpen;
+  document.getElementById('chat-panel').style.display = chatOpen?'flex':'none';
+  if (chatOpen) { renderChat(); setTimeout(()=>{const m=document.getElementById('chat-messages');if(m)m.scrollTop=m.scrollHeight;},50); }
+}
+function renderChat() {
+  const el = document.getElementById('chat-messages');
+  if (!el) return;
+  el.innerHTML = chatHistory.map(m=>`<div class="chat-msg ${m.role==='user'?'user':'ai'}">${m.content}</div>`).join('');
+  el.scrollTop=el.scrollHeight;
+}
+async function sendChat() {
+  const inp = document.getElementById('chat-input');
+  const msg = inp.value.trim();
+  if (!msg) return;
+  inp.value='';
+  chatHistory.push({role:'user',content:msg});
+  renderChat();
+  const loading = document.createElement('div');
+  loading.className='chat-msg ai';
+  loading.textContent='...';
+  document.getElementById('chat-messages').appendChild(loading);
+
+  try {
+    const sysPrompt = `You are Elite Coach, an expert fitness and nutrition AI for Grupo Elite Fitness (Mozambique). The user is ${currentUser.name}, their plan: ${currentUser.plan?JSON.stringify({split:currentUser.plan.split,goal:currentUser.stats?.goal}):'no plan yet'}. Keep responses short, motivating, and practical.`;
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:300,system:sysPrompt,messages:chatHistory.filter(m=>m.role!=='system')})
+    });
+    const data = await res.json();
+    const reply = data.content?.map(i=>i.text||'').join('')||"I'm having trouble connecting. Try again!";
+    loading.textContent=reply;
+    chatHistory.push({role:'assistant',content:reply});
+  } catch {
+    loading.textContent="Network error. Check your connection.";
+  }
+  document.getElementById('chat-messages').scrollTop=9999;
+}
+
+function showNotif(msg) {
+  const el = document.getElementById('notif');
+  el.textContent=msg;
+  el.style.display='block';
+  setTimeout(()=>el.style.display='none',3000);
+}
+
+(async()=>{
+  const lang = navigator.language?.slice(0,2)||'en';
+  const supported=['en','pt','es','fr','ar','zh'];
+  if(supported.includes(lang)) { setLang(lang); document.querySelectorAll('.lang-select').forEach(s=>s.value=lang); }
+  await loadUsers();
+})();
+</script>
+</body>
+</html>
